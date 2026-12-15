@@ -6,5 +6,18 @@
     Für strukturierte Block-Listen stattdessen <x-nx-content> nutzen.
 
     <x-nx-prose>{!! $html !!}</x-nx-prose>
+
+    read : true -> Lese-/Schreibfläche (.nx-read): Serifen-Schrift, größere
+           Lesetypografie für ganze Dokumente (Notizen, Angebote, Artikel).
+           Ohne read bleibt es die kompakte Panel-Typografie (.nx-prose).
+
+    <x-nx-prose read>{!! $html !!}</x-nx-prose>
 --}}
-<div {{ $attributes->class('nx-prose text-[color:var(--nx-text)]') }}>{{ $slot }}</div>
+@props([
+    'read' => false,
+])
+
+<div {{ $attributes->class([
+    'nx-prose text-[color:var(--nx-text)]' => ! $read,
+    'nx-read' => (bool) $read,
+]) }}>{{ $slot }}</div>

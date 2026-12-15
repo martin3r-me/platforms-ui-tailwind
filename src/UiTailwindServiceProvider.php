@@ -60,6 +60,7 @@ class UiTailwindServiceProvider extends ServiceProvider
         Blade::component('ui-tailwind::components.page-sidebar', 'ui-page-sidebar');
         Blade::component('ui-tailwind::components.page-actionbar', 'ui-page-actionbar');
         Blade::component('ui-tailwind::components.page-container', 'ui-page-container');
+        Blade::component('ui-tailwind::components.page-list', 'ui-page-list');
         Blade::component('ui-tailwind::components.terminal', 'ui-terminal');
         Blade::component('ui-tailwind::components.stats-grid', 'ui-stats-grid');
         Blade::component('ui-tailwind::components.detail-stats-grid', 'ui-detail-stats-grid');
@@ -142,6 +143,14 @@ class UiTailwindServiceProvider extends ServiceProvider
         Blade::component('ui-tailwind::components-nx.code', 'nx-code');
         Blade::component('ui-tailwind::components-nx.applet', 'nx-applet');
         Blade::component('ui-tailwind::components-nx.figure', 'nx-figure');
+
+        // Schreibraum/Dokument (Master-Detail + nahtloser Editor)
+        Blade::component('ui-tailwind::components-nx.note-item', 'nx-note-item');
+        Blade::component('ui-tailwind::components-nx.tag', 'nx-tag');
+        Blade::component('ui-tailwind::components-nx.placeholder', 'nx-placeholder');
+        Blade::component('ui-tailwind::components-nx.saved', 'nx-saved');
+        Blade::component('ui-tailwind::components-nx.block-add', 'nx-block-add');
+        Blade::component('ui-tailwind::components-nx.selection-toolbar', 'nx-selection-toolbar');
     }
 
     public function register(): void

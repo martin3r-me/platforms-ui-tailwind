@@ -97,6 +97,9 @@
     --nx-shadow-card:   0 1px 2px rgba(15,15,15,.045), 0 2px 6px rgba(15,15,15,.035);  /* Notion: Kachel liegt weich auf */
     --nx-shadow-pop:    0 6px 24px rgba(15,15,15,.10), 0 1px 3px rgba(15,15,15,.06);
     --nx-font:          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    /* Lese-/Schreibschrift fürs Dokument — bewusst System-Serifen-Stack
+       (keine externe Abhängigkeit; sieht überall gleich „geschrieben“ aus). */
+    --nx-font-read:     Charter, "Bitstream Charter", "Sitka Text", Cambria, "Iowan Old Style", Georgia, "Times New Roman", serif;
 }
 
 /* =======================================================================
@@ -163,4 +166,66 @@
 .nx-prose th, .nx-prose td { border: 1px solid var(--nx-line); padding: .4em .6em; text-align: left; }
 .nx-prose th { background: var(--nx-bg); font-weight: 600; }
 .nx-prose img { max-width: 100%; border-radius: var(--nx-radius-sm); }
+
+/* =======================================================================
+   nx-read — Lese-/Schreibfläche fürs Dokument (Notizen, Artikel, Angebote).
+   Ruhige „Papier“-Typografie: Serifen-Schrift, großzügige Zeilen, klare
+   Hierarchie. Für ganze Dokumente gedacht (nicht für kompakte Panels — dort
+   nx-prose). Nutzung: x-nx-prose mit read-Flag, oder div.nx-read um den Inhalt.
+   ======================================================================= */
+.nx-read {
+    font-family: var(--nx-font-read);
+    font-size: 18px;
+    line-height: 1.72;
+    color: var(--nx-text);
+    word-break: break-word;
+}
+.nx-read > :first-child { margin-top: 0; }
+.nx-read > :last-child  { margin-bottom: 0; }
+.nx-read h1, .nx-read h2, .nx-read h3, .nx-read h4 {
+    font-family: var(--nx-font-read);
+    font-weight: 600;
+    color: var(--nx-text);
+    letter-spacing: -.01em;
+    text-wrap: balance;
+}
+.nx-read h1 { font-size: 2em;    line-height: 1.12; margin: 0 0 .35em; }
+.nx-read h2 { font-size: 1.34em; line-height: 1.25; margin: 1.5em 0 .15em; }
+.nx-read h3 { font-size: 1.1em;  line-height: 1.3;  margin: 1.2em 0 .1em; }
+.nx-read h4 { font-size: 1em;    margin: 1em 0 .1em; }
+.nx-read p  { margin: .75em 0; }
+.nx-read ul, .nx-read ol { margin: .75em 0; padding-left: 1.4em; }
+.nx-read ul { list-style: disc; }
+.nx-read ol { list-style: decimal; }
+.nx-read li { margin: .3em 0; }
+.nx-read li::marker { color: var(--nx-faint); }
+.nx-read strong, .nx-read b { font-weight: 600; }
+.nx-read em, .nx-read i { font-style: italic; }
+.nx-read blockquote {
+    margin: 1.1em 0;
+    padding: .2em 0 .2em 1.1em;
+    border-left: 3px solid var(--nx-line-strong);
+    color: var(--nx-muted);
+    font-style: italic;
+}
+.nx-read a { color: var(--nx-text); text-decoration: underline; text-decoration-color: var(--nx-line-strong); text-underline-offset: 3px; }
+.nx-read a:hover { text-decoration-color: currentColor; }
+.nx-read hr { border: 0; border-top: 1px solid var(--nx-line); margin: 1.6em 0; }
+/* Fließtext bleibt Serif; strukturelle Elemente (Tabelle, Code) in UI-Schrift,
+   damit Zahlen/Technik ruhig lesbar bleiben. */
+.nx-read table { width: 100%; border-collapse: collapse; margin: 1em 0; font-family: var(--nx-font); font-size: .82em; }
+.nx-read th { text-align: left; font-weight: 600; color: var(--nx-muted); border-bottom: 1.5px solid var(--nx-line-strong); padding: .5em .7em; }
+.nx-read td { border-bottom: 1px solid var(--nx-line); padding: .5em .7em; }
+.nx-read code {
+    font-family: var(--nx-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: .82em; background: var(--nx-bg); border: 1px solid var(--nx-line);
+    border-radius: 4px; padding: .08em .35em;
+}
+.nx-read pre {
+    font-family: var(--nx-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    background: var(--nx-bg); border: 1px solid var(--nx-line); border-radius: var(--nx-radius-sm);
+    padding: .8em 1em; overflow-x: auto; margin: 1em 0; font-size: .8em; line-height: 1.55;
+}
+.nx-read pre code { background: none; border: 0; padding: 0; }
+.nx-read img { max-width: 100%; border-radius: var(--nx-radius-sm); }
 </style>
