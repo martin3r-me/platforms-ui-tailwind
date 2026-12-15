@@ -54,6 +54,21 @@ Regeln:
 Bestehende linke Sidebars mit echtem Inhalt (z. B. Planner-Projekt-Dashboard) werden **einzeln**
 entschieden, nicht pauschal gelöscht.
 
+**Benannte Ausnahme — Tiefe-Datensatz-Module (z. B. `events`).** Steht ein Datensatz mit vielen
+Unter-Sektionen *unter* einer breiten Fremd-Hierarchie (Kunde → Engagement → 100 Veranstaltungen),
+kollidieren zwei Navigationsebenen in der Hauptsidebar: die Liste *über* Datensätze („welche VA?")
+und die Sektionen *innerhalb* eines Datensatzes („welcher Teil dieser VA?"). Hier bleibt die
+**innere linke Sidebar als reiner Intra-Record-Navigator** zulässig — die Hauptsidebar trägt
+weiterhin nur die Über-Datensatz-Ebene. Regeln für die Ausnahme:
+- nur **Sektions-Navigation** eines Datensatzes (gruppiert), **keine** Filter, Kennzahlen oder
+  Bearbeitung darin — die gehen nach wie vor in Actionbar / Seite / Kontext-Panel;
+- **gleiche Sprache** wie die Hauptsidebar: `x-ui-page-sidebar` mit `icon` (Collapse-zu-Icon-Rail),
+  Gruppen-Labels in `x-ui-sidebar-list`-Typografie, Badges erlaubt;
+- das Kontext-Panel (rechts) bleibt unberührt — es zeigt den Querschnitt des Datensatzes.
+
+Gilt nur für Module außerhalb des Pflicht-Scopes (§ 1); die Kernmodule lösen ihre
+Datensatz-Navigation weiter über die Actionbar (planner: Board/Canvas/Logbuch/Health).
+
 **Rechts gibt es genau ein Panel: das Kontext-Panel.** Es kommt aus dem **Core**, nicht aus dem Modul.
 - Nur auf **Detailseiten** (ein Datensatz im Mittelpunkt) — nicht auf Listen, Dashboards, Boards.
 - Gleiche Reiter überall, sichtbar je nachdem, was das Modell kann:
