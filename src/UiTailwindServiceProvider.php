@@ -151,6 +151,12 @@ class UiTailwindServiceProvider extends ServiceProvider
         Blade::component('ui-tailwind::components-nx.saved', 'nx-saved');
         Blade::component('ui-tailwind::components-nx.block-add', 'nx-block-add');
         Blade::component('ui-tailwind::components-nx.selection-toolbar', 'nx-selection-toolbar');
+
+        // Kommentare (Thread-Leiste im Google-Docs/Notion-Stil)
+        Blade::component('ui-tailwind::components-nx.comment', 'nx-comment');
+        Blade::component('ui-tailwind::components-nx.comment-thread', 'nx-comment-thread');
+        Blade::component('ui-tailwind::components-nx.comment-box', 'nx-comment-box');
+        Blade::component('ui-tailwind::components-nx.comment-marker', 'nx-comment-marker');
     }
 
     public function register(): void
